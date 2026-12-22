@@ -1,7 +1,17 @@
 ## Detecting Presence Through IoT Camera Side-Channel Information
 
 **Lucas Myers**
+> **TL;DR:** This project investigates whether physical motion can be detected from ESP32-S3 MJPEG camera network metadata and packet timing alone—avoiding video frame decoding and its privacy/compute overhead. Using 3-second feature windows, `LeaveOneGroupOut` cross-validation, and a `RandomForestClassifier`, the pipeline achieved ~72.41% accuracy.
 
+## Architecture Flow
+
+```mermaid
+flowchart LR
+    A["NullLab ESP32-S3<br/>OV3660 + 8MB PSRAM<br/>CAMERA_IP"] -->|HTTP / MJPEG<br/>2.4 GHz Wi-Fi| B["Bridged Ubuntu VM<br/>tcpdump on enp0s3<br/>VM_IP"]
+    B -->|.pcap captures| C["analyze_side_channel.py<br/>Scapy / Pandas / NumPy<br/>3s Windows"]
+    C -->|side_channel_features.csv| D["scikit-learn ML<br/>RandomForest / LogReg<br/>LeaveOneGroupOut"]
+```
+    
 ## The Problem and Objective
 
 In a regular IoT camera the motion detection is usually must rely on video frames being decoded and the visual processing to happen on a camera or on the server. In this project I want to see if it is possible to tell if physical motion can be detected from looking at the network traffic and timing of metadata without looking at the video frames, using no motion as a baseline against motion in the camera with other scenarios of the environment to help.
@@ -135,7 +145,7 @@ Step-by-step what I did:
 
 - I will now record the video of no motion in the camera for 60 seconds and then I will record a video with 60 seconds of me walking in front of the camera.
 
-- I now have 2 files motion.pcap and nomotion.pcap.
+- I now have 2 files motion.pcap and nomotion.pcap. Going to replicate this multiple times to start training the model.
 
 - I started developing a Python Parsing script that utilizes libraries Scapy and Pandas to slice the .pcap files into time windows and calculate the metrics. (packet counts, byte sums, packet sizes, throughput in KB/s, and inter-arrival times).
 
