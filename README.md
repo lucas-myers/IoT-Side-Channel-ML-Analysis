@@ -99,44 +99,44 @@ The project shows that physical movement and activity in the environment can be 
 
 Step-by-step what I did:
 
-Plugged in esp32 device into my computer and attached the camera. I knew it was on and working because all of the lights turned on.
+- Plugged in esp32 device into my computer and attached the camera. I knew it was on and working because all of the lights turned on.
 
-Downloaded Arduino IDE as this is what I will use to program the device and downloaded the esp32 package from Espressif Systems.
+- Downloaded Arduino IDE as this is what I will use to program the device and downloaded the esp32 package from Espressif Systems.
 
-Found my board on tools > board > esp32 > esp32s3 dev module.
+- Found my board on tools > board > esp32 > esp32s3 dev module.
 
-Now that I have the board connected I need to connect the camera to the local Wi-Fi. File > Examples > ESP32 > Camera > CameraWebServer
+- Now that I have the board connected I need to connect the camera to the local Wi-Fi. File > Examples > ESP32 > Camera > CameraWebServer
 
-Once in there you go to board_config.h and it has all the cameras there commented out
+- Once in there you go to board_config.h and it has all the cameras there commented out
 
-With the ESP32-S3 coming from a 3rd party getting the board configured was tricky. You have to map all the pins from https://github.com/nulllaborg/esp32s3-cam. So you have to create a definition for them then set up the camera config enabled by uncommenting it. Some of the settings needed to be changed PSRAM "Disabled" to "OPI PSRAM", Flash size "4MB (32Mb)" to "8MB (64Mb)", Partition Scheme "Default 4MB with spiffs..." to "8M with spiffs (3MB APP/1.5MB SPIFFS)". Once that was changed I was able to configure it to the Wi-Fi and hard I understood it worked because it started displaying messages of it writing it into memory. 
+- With the ESP32-S3 coming from a 3rd party getting the board configured was tricky. You have to map all the pins from https://github.com/nulllaborg/esp32s3-cam. So you have to create a definition for them then set up the camera config enabled by uncommenting it. Some of the settings needed to be changed PSRAM "Disabled" to "OPI PSRAM", Flash size "4MB (32Mb)" to "8MB (64Mb)", Partition Scheme "Default 4MB with spiffs..." to "8M with spiffs (3MB APP/1.5MB SPIFFS)". Once that was changed I was able to configure it to the Wi-Fi and hard I understood it worked because it started displaying messages of it writing it into memory. 
 
 <img width="1270" height="455" alt="image" src="https://github.com/user-attachments/assets/b679c3af-fcb9-44a7-88f4-e08be4ec8c73" />
 
-Trying to get it to connect to my Wi-Fi was also a problem but I figured that it was because I was trying to connect with 5MHZ and switched it to 2.5MHZ I was able to connect and get an IP to the ESP32S3 
+- Trying to get it to connect to my Wi-Fi was also a problem but I figured that it was because I was trying to connect with 5MHZ and switched it to 2.5MHZ I was able to connect and get an IP to the ESP32S3 
 
 <img width="1157" height="226" alt="image" src="https://github.com/user-attachments/assets/a9aec3e8-bddc-407a-a31b-3bc6fe96bb4e" />
 
-Once I have the IP I am able to get to a GUI of the camera for the ESP32S3 through HTTP. 
+- Once I have the IP I am able to get to a GUI of the camera for the ESP32S3 through HTTP. 
 
 <img width="1585" height="875" alt="image" src="https://github.com/user-attachments/assets/7d50bc66-d172-4a58-a5b3-c7e240ed1c1d" />
 
-I now have made a VM for where I will be taking logs from the IoT camera. The OS I am using is Ubuntu.
+- I now have made a VM for where I will be taking logs from the IoT camera. The OS I am using is Ubuntu.
 
 <img width="1693" height="900" alt="image" src="https://github.com/user-attachments/assets/33b2fbf3-0aa2-4d06-b61a-24118f682c5e" />
 
-I have gotten the IP from my VM and verified I was able to reach the camera by pinging it.
+- I have gotten the IP from my VM and verified I was able to reach the camera by pinging it.
 
-I installed tcpdump as that is what I will be using to record the video. 
+- I installed tcpdump as that is what I will be using to record the video. 
 
-Here are the settings I am going to use, I played around with them until I got the most clear and fast image.
+- Here are the settings I am going to use, I played around with them until I got the most clear and fast image.
 
 <img width="390" height="892" alt="image" src="https://github.com/user-attachments/assets/304645d1-52f6-484a-aafb-07d8c3fe90c0" />
 
-I will now record the video of no motion in the camera for 60 seconds and then I will record a video with 60 seconds of me walking in front of the camera.
+- I will now record the video of no motion in the camera for 60 seconds and then I will record a video with 60 seconds of me walking in front of the camera.
 
-I now have 2 files motion.pcap and nomotion.pcap.
+- I now have 2 files motion.pcap and nomotion.pcap.
 
-I started developing a Python Parsing script that utilizes libraries Scapy and Pandas to slice the .pcap files into time windows and calculate the metrics. (packet counts, byte sums, packet sizes, throughput in KB/s, and inter-arrival times).
+- I started developing a Python Parsing script that utilizes libraries Scapy and Pandas to slice the .pcap files into time windows and calculate the metrics. (packet counts, byte sums, packet sizes, throughput in KB/s, and inter-arrival times).
 
 
