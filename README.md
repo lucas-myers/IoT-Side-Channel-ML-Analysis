@@ -62,13 +62,15 @@ In a regular IoT camera the motion detection is usually must rely on video frame
   - **Classifier Performance:** A `RandomForestClassifier` was trained on `sidechannel_features.csv` and was able to achieve roughly 72.41% accuracy on evaluating the data, which shows that the frame size and timing shifts in the encrypted/HTTP MJPEG traffic carry's enough detectable signal without inspecting physical video frames.
 - **Six Controlled Runs (Baseline):** I looked first at how no motion and active motion look on capture intervals, I evaluated how the capture behaves as details of the `.pcap`. To keep the results focused and easily repeatable I excluded entering and exiting from the primary scenario and focused on detecting motion at the primary result.
 
-<img alt="image" src="https://github.com/user-attachments/assets/cabd7bcb-1a69-4c3d-8cb2-0fa288c4d663" />
+<img width="1736" height="544" alt="vs" src="https://github.com/user-attachments/assets/5636324b-6c94-40fd-84cb-17357685495a" />
+
 
 - **Lighting Flicker Scenario:** (`Lighting_30s_r1.pcap`)
   - **Traffic & Window Summary:** Captured 3,862 raw packets (3,860 IP packets; 3,862 kept) across 11 three-second windows (0s–33s), maintaining a fairly steady throughput (~45.53–83.26 kbps across most windows, dipping to 10.86 kbps in Window 9).
   - **Model Predictions:** Only 1 of 11 windows (9.1%) was predicted as motion—Window 4 (12s–15s) with `p(motion) = 0.53` (`p(no_motion) = 0.47`). All other 10 windows were predicted as `no_motion` with `p(motion)` between 0.25 and 0.39, demonstrating strong resistance to false positives under lighting changes.
 
-<img alt="image" src="https://github.com/user-attachments/assets/d8a733ec-e480-4760-90de-dbd2e8b1bbd2" />
+<img width="1688" height="576" alt="flicker" src="https://github.com/user-attachments/assets/283a2470-933f-4854-8229-084b55a69517" />
+
 
 - **Distance scenario** (`enter_exit_far_30s_r1.pcap`)
   - **Traffic & Window Summary:** Captured 1,387 raw packets (1,382 IP packets; 1,387 kept) across 21 three-second windows (`enter_exit_far_30s_r1_3s.csv`). Unlike the steady stream in the lighting test, distant entry/exit exhibits sharp, episodic bursts separated by low-traffic windows (1–17 packets; 0.49–9.18 kbps):
@@ -78,8 +80,7 @@ In a regular IoT camera the motion detection is usually must rely on video frame
   - **Window 5 (Minor bump):** 43 packets, 64,070 bytes, 20.86 kbps, 38.39 ms mean IAT.
   - **Interpretation:** Even at distance, entering and exiting produces distinct packet-count and throughput spikes relative to quiet windows, though sparse intervals between bursts highlight why window alignment and multi-run averaging are important in the final evaluation.
 
-<img alt="image" src="https://github.com/user-attachments/assets/4ea71c04-e52c-4e80-aead-176c529eaddb" />
-
+<img width="1440" height="698" alt="window" src="https://github.com/user-attachments/assets/288c2d3c-8757-4fc5-b2a1-22c08db0a204" />
 
 ## Problems or Challenges Encountered
 
