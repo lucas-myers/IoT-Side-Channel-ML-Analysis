@@ -14,7 +14,7 @@ flowchart LR
     
 ## The Problem and Objective
 
-In a regular IoT camera the motion detection is usually must rely on video frames being decoded and the visual processing to happen on a camera or on the server. In this project I want to see if it is possible to tell if physical motion can be detected from looking at the network traffic and timing of metadata without looking at the video frames, using no motion as a baseline against motion in the camera with other scenarios of the environment to help.
+In a regular IoT camera the motion detection usually must rely on video frames being decoded and the visual processing to happen on a camera or on the server. In this project I want to see if it is possible to tell if physical motion can be detected from looking at the network traffic and timing of metadata without looking at the video frames, using no motion as a baseline against motion in the camera with other scenarios of the environment to help.
 
 ## Evaluation Plan
 
